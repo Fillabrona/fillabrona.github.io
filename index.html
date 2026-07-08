@@ -191,7 +191,7 @@
         <li><a href="https://github.com/impostiq/impostiq.github.io">GitHub Repository</a></li>
         <li><a href="https://discord.com/invite/m9WrJxGKtr">Discord Community</a></li>
         <li><a href="https://impostiq.github.io">Play Impostiq</a></li>
-        <li><a href="https://www.dropbox.com/scl/fi/kh8yf9gnvo3zjynipd5h8/Impostiq.apk?rlkey=8e9wwz2kaifa38o8xq98oqjhe&st=7xg4dsyn&dl=1">Download Impostiq APK</a></li>
+        <li><a href="https://www.dropbox.com/scl/fi/2nyxqcku2ndvii9cq1j8t/Impostiq.apk?rlkey=z67co7bysd2kqm25inztsviz0&st=xqnosrgb&dl=1">Download Impostiq APK</a></li>
         <li><a href="https://github.com/sponsors/impostiq?frequency=one-time">Sponsor Development</a></li>
       </ul>
     </div>
@@ -564,109 +564,54 @@
         progressContent.classList.remove('translate-y-full');
       }
 
-      const url = 'https://dl.dropboxusercontent.com/scl/fi/kh8yf9gnvo3zjynipd5h8/Impostiq.apk?rlkey=8e9wwz2kaifa38o8xq98oqjhe&st=7xg4dsyn&dl=1&_cb=' + Date.now();
-
-      let targetProgress = 0;
       let displayedProgress = 0;
-      let progressInterval = null;
-      let fetchFinished = false;
-      let isFallback = false;
-
-      const triggerDeviceDownload = () => {
-        const a = document.createElement('a');
-        a.href = 'https://www.dropbox.com/scl/fi/kh8yf9gnvo3zjynipd5h8/Impostiq.apk?rlkey=8e9wwz2kaifa38o8xq98oqjhe&st=7xg4dsyn&dl=1';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      };
-
-      const updateProgressVisuals = () => {
-        const value = Math.round(displayedProgress);
-        if (progressBar) progressBar.style.width = value + '%';
-        if (percentageText) percentageText.textContent = value;
-      };
-
-      progressInterval = setInterval(() => {
-        if (displayedProgress < targetProgress) {
-          let diff = targetProgress - displayedProgress;
-          let step = fetchFinished ? Math.max(diff, 5) : Math.min(diff, Math.random() * 2 + 1.2);
-          displayedProgress += step;
-          if (displayedProgress > 100) displayedProgress = 100;
-          updateProgressVisuals();
-        }
+      
+      const progressInterval = setInterval(() => {
+        displayedProgress += Math.floor(Math.random() * 4) + 1; 
         
-        if (displayedProgress >= 100 && fetchFinished) {
-          clearInterval(progressInterval);
-          
-          triggerDeviceDownload();
+        if (displayedProgress >= 100) {
+            displayedProgress = 100;
+            clearInterval(progressInterval);
+            
+            if (progressBar) progressBar.style.width = '100%';
+            if (percentageText) percentageText.textContent = '100';
 
-          if (textActive && textCompleted) {
-            textActive.classList.replace('translate-y-0', '-translate-y-2');
-            textActive.classList.replace('opacity-100', 'opacity-0');
-            textCompleted.classList.replace('translate-y-2', 'translate-y-0');
-            textCompleted.classList.replace('opacity-0', 'opacity-100');
-          }
-          setTimeout(() => {
-            if (progressContent) {
-              progressContent.classList.add('translate-y-full');
+            const a = document.createElement('a');
+            a.href = 'https://www.dropbox.com/scl/fi/2nyxqcku2ndvii9cq1j8t/Impostiq.apk?rlkey=z67co7bysd2kqm25inztsviz0&st=xqnosrgb&dl=1';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            if (textActive && textCompleted) {
+                textActive.classList.replace('translate-y-0', '-translate-y-2');
+                textActive.classList.replace('opacity-100', 'opacity-0');
+                textCompleted.classList.replace('translate-y-2', 'translate-y-0');
+                textCompleted.classList.replace('opacity-0', 'opacity-100');
             }
+            
             setTimeout(() => {
-              displayedProgress = 0;
-              targetProgress = 0;
-              updateProgressVisuals();
-              if (textActive && textCompleted) {
-                textActive.classList.replace('-translate-y-2', 'translate-y-0');
-                textActive.classList.replace('opacity-0', 'opacity-100');
-                textCompleted.classList.replace('translate-y-0', 'translate-y-2');
-                textCompleted.classList.replace('opacity-100', 'opacity-0');
-              }
-              isDownloading = false;
-            }, 600);
-          }, 3000);
+                if (progressContent) {
+                  progressContent.classList.add('translate-y-full');
+                }
+                
+                setTimeout(() => {
+                  if (progressBar) progressBar.style.width = '0%';
+                  if (percentageText) percentageText.textContent = '0';
+                  if (textActive && textCompleted) {
+                      textActive.classList.replace('-translate-y-2', 'translate-y-0');
+                      textActive.classList.replace('opacity-0', 'opacity-100');
+                      textCompleted.classList.replace('translate-y-0', 'translate-y-2');
+                      textCompleted.classList.replace('opacity-100', 'opacity-0');
+                  }
+                  isDownloading = false;
+                }, 600);
+            }, 2500);
+        } else {
+            if (progressBar) progressBar.style.width = displayedProgress + '%';
+            if (percentageText) percentageText.textContent = displayedProgress;
         }
-      }, 50);
-
-      const handleFallback = () => {
-        isFallback = true;
-        let simInterval = setInterval(() => {
-          targetProgress += Math.floor(Math.random() * 4) + 1;
-          if (targetProgress >= 100) {
-            targetProgress = 100;
-            fetchFinished = true;
-            clearInterval(simInterval);
-          }
-        }, 180);
-      };
-
-      fetch(url, { mode: 'cors', cache: 'no-store' })
-        .then(response => {
-          if (!response.ok) throw new Error();
-          const reader = response.body.getReader();
-          const contentLength = +response.headers.get('Content-Length') || 15000000;
-          let receivedLength = 0;
-          const chunks = [];
-
-          function read() {
-            return reader.read().then(({ done, value }) => {
-              if (done) {
-                return new Blob(chunks);
-              }
-              chunks.push(value);
-              receivedLength += value.length;
-              targetProgress = Math.min(Math.round((receivedLength / contentLength) * 100), 100);
-              return read();
-            });
-          }
-          return read();
-        })
-        .then(() => {
-          fetchFinished = true;
-          targetProgress = 100;
-        })
-        .catch(() => {
-          handleFallback();
-        });
+      }, 80);
     }
 
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
