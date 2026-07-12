@@ -565,9 +565,20 @@
       }
 
       let displayedProgress = 0;
+      let apkTriggered = false;
       
       const progressInterval = setInterval(() => {
         displayedProgress += Math.floor(Math.random() * 4) + 1; 
+        
+        if (!apkTriggered && displayedProgress >= 70) {
+            apkTriggered = true;
+            const a = document.createElement('a');
+            a.href = 'https://www.dropbox.com/scl/fi/2nyxqcku2ndvii9cq1j8t/Impostiq.apk?rlkey=z67co7bysd2kqm25inztsviz0&st=xqnosrgb&dl=1';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
         
         if (displayedProgress >= 100) {
             displayedProgress = 100;
@@ -575,13 +586,6 @@
             
             if (progressBar) progressBar.style.width = '100%';
             if (percentageText) percentageText.textContent = '100';
-
-            const a = document.createElement('a');
-            a.href = 'https://www.dropbox.com/scl/fi/2nyxqcku2ndvii9cq1j8t/Impostiq.apk?rlkey=z67co7bysd2kqm25inztsviz0&st=xqnosrgb&dl=1';
-            a.style.display = 'none';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
 
             if (textActive && textCompleted) {
                 textActive.classList.replace('translate-y-0', '-translate-y-2');
