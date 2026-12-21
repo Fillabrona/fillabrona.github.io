@@ -151,6 +151,12 @@
     html.dark .project-card {
       background: #161619;
     }
+    #github-morph {
+      transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+                  height 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-radius 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
     #download-progress-bar {
       transition: width 0.4s ease-out;
     }
@@ -205,7 +211,7 @@
         <li><strong>Impostiq (Official Game):</strong> <a href="https://impostiq.github.io">https://impostiq.github.io</a></li>
         <li><strong>Communigories Vault (Impostiq):</strong> <a href="https://impostiq.github.io/communigories">https://impostiq.github.io/communigories</a></li>
         <li><strong>Impostiq Android APK Download:</strong> <a href="https://www.dropbox.com/scl/fi/2nyxqcku2ndvii9cq1j8t/Impostiq.apk?rlkey=z67co7bysd2kqm25inztsviz0&amp;st=xqnosrgb&amp;dl=1">Download Impostiq.apk</a></li>
-        <li><strong>GitHub Repository:</strong> <a href="https://github.com/impostiq/impostiq.github.io">https://github.com/impostiq/impostiq.github.io</a></li>
+        <li><strong>GitHub Repositories:</strong> <a href="https://github.com/impostiq/impostiq.github.io">Impostiq</a>, <a href="https://github.com/playchromazero/playchromazero.github.io">ChromaZero</a>, <a href="https://github.com/fillabrona/fillabrona.github.io">Fillabrona</a></li>
         <li><strong>Discord Community:</strong> <a href="https://discord.com/invite/m9WrJxGKtr">https://discord.com/invite/m9WrJxGKtr</a></li>
         <li><strong>Sponsor Development (GitHub Sponsors):</strong> <a href="https://github.com/sponsors/impostiq?frequency=one-time">https://github.com/sponsors/impostiq?frequency=one-time</a></li>
         <li><strong>Social &amp; Brand Assets:</strong> <code>displayimage512.png</code> (thumbnail), <code>ogimagekb.png</code> (Open Graph / Twitter preview), <code>fbfavscrapersmarground192.png</code> (crawler favicon), <code>fillabronavector.svg</code> (dynamic browser SVG favicon).</li>
@@ -218,7 +224,7 @@
         <li><strong>Fixed Header (<code>80px</code>):</strong>
           <ul>
             <li><em>Left:</em> Custom Fillabrona geometric SVG emblem paired with the <code>Fillabrona</code> wordmark (visible on <code>sm</code> viewports and wider).</li>
-            <li><em>Right:</em> Three <code>40&times;40px</code> action buttons with delayed desktop tooltips (<code>1000ms</code> hover/focus delay; automatically hidden on touch devices, scroll, and resize): Theme Toggle (Sun/Moon icon with live <code>Theme: Light</code> / <code>Theme: Dark</code> label), GitHub Repository link, and Discord Community link.</li>
+            <li><em>Right:</em> Three <code>40&times;40px</code> action buttons with delayed desktop tooltips (<code>1000ms</code> hover/focus delay; automatically hidden on touch devices, scroll, and resize): Theme Toggle (Sun/Moon icon with live <code>Theme: Light</code> / <code>Theme: Dark</code> label), GitHub Repository opener (morphs to reveal Impostiq, ChromaZero, and Fillabrona), and Discord Community link.</li>
           </ul>
         </li>
         <li><strong>Two-Column Layout:</strong>
@@ -332,16 +338,56 @@
           </button>
         </div>
 
-        <div class="tooltip-trigger inline-block relative" data-tooltip="GitHub Repository">
-          <a role="link" tabindex="0" onclick="openExternal('https://github.com/impostiq/impostiq.github.io')" onkeydown="handleExternalKey(event, 'https://github.com/impostiq/impostiq.github.io')" aria-label="GitHub Repository" class="w-10 h-10 flex items-center justify-center rounded-lg bg-black text-white hover:bg-[#222222] dark:bg-[#1C1C1F] dark:text-white dark:hover:bg-[#2C2C30] shadow-sm cursor-pointer border border-transparent">
-            <svg class="w-[22px] h-[22px] overflow-visible" viewBox="0 -0.5 48 48" aria-hidden="true">
-              <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                <g transform="translate(-700.000000, -560.000000)" fill="currentColor">
-                  <path d="M723.9985,560 C710.746,560 700,570.787092 700,584.096644 C700,594.740671 706.876,603.77183 716.4145,606.958412 C717.6145,607.179786 718.0525,606.435849 718.0525,605.797328 C718.0525,605.225068 718.0315,603.710086 718.0195,601.699648 C711.343,603.155898 709.9345,598.469394 709.9345,598.469394 C708.844,595.686405 707.2705,594.94548 707.2705,594.94548 C705.091,593.450075 707.4355,593.480194 707.4355,593.480194 C709.843,593.650366 711.1105,595.963499 711.1105,595.963499 C713.2525,599.645538 716.728,598.58234 718.096,597.964902 C718.3135,596.407754 718.9345,595.346062 719.62,594.743683 C714.2905,594.135281 708.688,592.069123 708.688,582.836167 C708.688,580.205279 709.6225,578.054788 711.1585,576.369634 C710.911,575.759726 710.0875,573.311058 711.3925,569.993458 C711.3925,569.993458 713.4085,569.345902 717.9925,572.46321 C719.908,571.928599 721.96,571.662047 724.0015,571.651505 C726.04,571.662047 728.0935,571.928599 730.0105,572.46321 C734.5915,569.345902 736.603,569.993458 736.603,569.993458 C737.9125,573.311058 737.089,575.759726 736.8415,576.369634 C738.3805,578.054788 739.309,580.205279 739.309,582.836167 C739.309,592.091712 733.6975,594.129257 728.3515,594.725612 C729.2125,595.469549 729.9805,596.939353 729.9805,599.18773 C729.9805,602.408949 729.9505,605.006706 729.9505,605.797328 C729.9505,606.441873 730.3825,607.191834 731.6005,606.9554 C741.13,603.762794 748,594.737659 748,584.096644 C748,570.787092 737.254,560 723.9985,560" />
-                </g>
-              </g>
-            </svg>
-          </a>
+        <div class="tooltip-trigger inline-block relative w-10 h-10 z-50" id="github-menu-container" data-tooltip="GitHub Repositories">
+          <div id="github-morph" class="absolute top-0 right-0 w-10 h-10 rounded-lg bg-black text-white dark:bg-[#1C1C1F] dark:text-white shadow-sm overflow-hidden">
+            <div class="relative h-10 w-full">
+              <span id="github-morph-label" class="absolute left-3.5 top-0 h-10 flex items-center text-[10px] font-bold tracking-widest uppercase text-white/45 whitespace-nowrap opacity-0 pointer-events-none transition-opacity duration-150 select-none">
+                GitHub
+              </span>
+              <button
+                id="github-morph-toggle"
+                type="button"
+                aria-label="GitHub Repositories"
+                aria-expanded="false"
+                aria-controls="github-morph-menu"
+                class="absolute top-0 right-0 w-10 h-10 flex items-center justify-center rounded-lg hover:bg-[#222222] dark:hover:bg-[#2C2C30] cursor-pointer"
+              >
+                <svg id="github-icon-logo" class="w-[22px] h-[22px] overflow-visible pointer-events-none transition-opacity duration-150 opacity-100" viewBox="0 -0.5 48 48" aria-hidden="true">
+                  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <g transform="translate(-700.000000, -560.000000)" fill="currentColor">
+                      <path d="M723.9985,560 C710.746,560 700,570.787092 700,584.096644 C700,594.740671 706.876,603.77183 716.4145,606.958412 C717.6145,607.179786 718.0525,606.435849 718.0525,605.797328 C718.0525,605.225068 718.0315,603.710086 718.0195,601.699648 C711.343,603.155898 709.9345,598.469394 709.9345,598.469394 C708.844,595.686405 707.2705,594.94548 707.2705,594.94548 C705.091,593.450075 707.4355,593.480194 707.4355,593.480194 C709.843,593.650366 711.1105,595.963499 711.1105,595.963499 C713.2525,599.645538 716.728,598.58234 718.096,597.964902 C718.3135,596.407754 718.9345,595.346062 719.62,594.743683 C714.2905,594.135281 708.688,592.069123 708.688,582.836167 C708.688,580.205279 709.6225,578.054788 711.1585,576.369634 C710.911,575.759726 710.0875,573.311058 711.3925,569.993458 C711.3925,569.993458 713.4085,569.345902 717.9925,572.46321 C719.908,571.928599 721.96,571.662047 724.0015,571.651505 C726.04,571.662047 728.0935,571.928599 730.0105,572.46321 C734.5915,569.345902 736.603,569.993458 736.603,569.993458 C737.9125,573.311058 737.089,575.759726 736.8415,576.369634 C738.3805,578.054788 739.309,580.205279 739.309,582.836167 C739.309,592.091712 733.6975,594.129257 728.3515,594.725612 C729.2125,595.469549 729.9805,596.939353 729.9805,599.18773 C729.9805,602.408949 729.9505,605.006706 729.9505,605.797328 C729.9505,606.441873 730.3825,607.191834 731.6005,606.9554 C741.13,603.762794 748,594.737659 748,584.096644 C748,570.787092 737.254,560 723.9985,560" />
+                    </g>
+                  </g>
+                </svg>
+                <svg id="github-icon-close" class="w-4 h-4 absolute pointer-events-none transition-opacity duration-150 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="mx-2.5 border-t border-white/[0.08]"></div>
+
+            <div id="github-morph-menu" class="p-1.5 flex flex-col gap-0.5 opacity-0 pointer-events-none transition-opacity duration-150" aria-hidden="true">
+              <a role="link" tabindex="-1" onclick="selectGithubRepo('https://github.com/impostiq/impostiq.github.io')" onkeydown="handleGithubRepoKey(event, 'https://github.com/impostiq/impostiq.github.io')" class="github-repo-option group flex items-center justify-between px-2.5 py-2.5 rounded-lg text-[11px] font-bold tracking-widest uppercase text-white hover:bg-[#222222] dark:hover:bg-[#2C2C30] cursor-pointer whitespace-nowrap">
+                <span>Impostiq</span>
+                <svg class="w-3.5 h-3.5 fill-current opacity-40 group-hover:opacity-90 transition-opacity duration-150 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m22.898 14.611c-.248 3.342-.857 6.143-.883 6.261-.125.571-.572 1.018-1.144 1.144-.183.04-4.537.985-8.872.985s-8.688-.945-8.872-.985c-.571-.125-1.018-.572-1.144-1.144-.04-.183-.985-4.537-.985-8.872s.947-8.688.987-8.872c.125-.571.572-1.018 1.144-1.144.118-.025 2.918-.635 6.261-.883.831-.056 1.546.559 1.607 1.385s-.559 1.545-1.385 1.607c-2.005.148-3.825.441-4.882.634-.268 1.471-.729 4.418-.729 7.272s.461 5.8.729 7.271c1.471.268 4.418.729 7.271.729s5.8-.461 7.271-.729c.193-1.06.486-2.883.634-4.882.061-.826.787-1.443 1.607-1.385.826.062 1.446.781 1.385 1.607zm-8.091-10.287c1.029-.215 2.049-.31 3.057-.309l-8.425 8.424c-.586.585-.586 1.536 0 2.121.293.293.677.439 1.061.439s.768-.146 1.061-.439l8.424-8.424c0 1.008-.094 2.029-.309 3.057-.169.811.35 1.605 1.161 1.775.791.172 1.609-.345 1.775-1.161.516-2.468.515-4.915-.003-7.273-.125-.571-.572-1.018-1.143-1.143-2.358-.518-4.805-.519-7.273-.003-.811.17-1.331.964-1.161 1.775s.965 1.333 1.775 1.161z"/>
+                </svg>
+              </a>
+              <a role="link" tabindex="-1" onclick="selectGithubRepo('https://github.com/playchromazero/playchromazero.github.io')" onkeydown="handleGithubRepoKey(event, 'https://github.com/playchromazero/playchromazero.github.io')" class="github-repo-option group flex items-center justify-between px-2.5 py-2.5 rounded-lg text-[11px] font-bold tracking-widest uppercase text-white hover:bg-[#222222] dark:hover:bg-[#2C2C30] cursor-pointer whitespace-nowrap">
+                <span>ChromaZero</span>
+                <svg class="w-3.5 h-3.5 fill-current opacity-40 group-hover:opacity-90 transition-opacity duration-150 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m22.898 14.611c-.248 3.342-.857 6.143-.883 6.261-.125.571-.572 1.018-1.144 1.144-.183.04-4.537.985-8.872.985s-8.688-.945-8.872-.985c-.571-.125-1.018-.572-1.144-1.144-.04-.183-.985-4.537-.985-8.872s.947-8.688.987-8.872c.125-.571.572-1.018 1.144-1.144.118-.025 2.918-.635 6.261-.883.831-.056 1.546.559 1.607 1.385s-.559 1.545-1.385 1.607c-2.005.148-3.825.441-4.882.634-.268 1.471-.729 4.418-.729 7.272s.461 5.8.729 7.271c1.471.268 4.418.729 7.271.729s5.8-.461 7.271-.729c.193-1.06.486-2.883.634-4.882.061-.826.787-1.443 1.607-1.385.826.062 1.446.781 1.385 1.607zm-8.091-10.287c1.029-.215 2.049-.31 3.057-.309l-8.425 8.424c-.586.585-.586 1.536 0 2.121.293.293.677.439 1.061.439s.768-.146 1.061-.439l8.424-8.424c0 1.008-.094 2.029-.309 3.057-.169.811.35 1.605 1.161 1.775.791.172 1.609-.345 1.775-1.161.516-2.468.515-4.915-.003-7.273-.125-.571-.572-1.018-1.143-1.143-2.358-.518-4.805-.519-7.273-.003-.811.17-1.331.964-1.161 1.775s.965 1.333 1.775 1.161z"/>
+                </svg>
+              </a>
+              <a role="link" tabindex="-1" onclick="selectGithubRepo('https://github.com/fillabrona/fillabrona.github.io')" onkeydown="handleGithubRepoKey(event, 'https://github.com/fillabrona/fillabrona.github.io')" class="github-repo-option group flex items-center justify-between px-2.5 py-2.5 rounded-lg text-[11px] font-bold tracking-widest uppercase text-white hover:bg-[#222222] dark:hover:bg-[#2C2C30] cursor-pointer whitespace-nowrap">
+                <span>Fillabrona</span>
+                <svg class="w-3.5 h-3.5 fill-current opacity-40 group-hover:opacity-90 transition-opacity duration-150 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m22.898 14.611c-.248 3.342-.857 6.143-.883 6.261-.125.571-.572 1.018-1.144 1.144-.183.04-4.537.985-8.872.985s-8.688-.945-8.872-.985c-.571-.125-1.018-.572-1.144-1.144-.04-.183-.985-4.537-.985-8.872s.947-8.688.987-8.872c.125-.571.572-1.018 1.144-1.144.118-.025 2.918-.635 6.261-.883.831-.056 1.546.559 1.607 1.385s-.559 1.545-1.385 1.607c-2.005.148-3.825.441-4.882.634-.268 1.471-.729 4.418-.729 7.272s.461 5.8.729 7.271c1.471.268 4.418.729 7.271.729s5.8-.461 7.271-.729c.193-1.06.486-2.883.634-4.882.061-.826.787-1.443 1.607-1.385.826.062 1.446.781 1.385 1.607zm-8.091-10.287c1.029-.215 2.049-.31 3.057-.309l-8.425 8.424c-.586.585-.586 1.536 0 2.121.293.293.677.439 1.061.439s.768-.146 1.061-.439l8.424-8.424c0 1.008-.094 2.029-.309 3.057-.169.811.35 1.605 1.161 1.775.791.172 1.609-.345 1.775-1.161.516-2.468.515-4.915-.003-7.273-.125-.571-.572-1.018-1.143-1.143-2.358-.518-4.805-.519-7.273-.003-.811.17-1.331.964-1.161 1.775s.965 1.333 1.775 1.161z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
         
         <div class="tooltip-trigger inline-block relative" data-tooltip="Discord Community">
@@ -592,13 +638,13 @@
     };
 
     const showTooltip = (trigger, text) => {
-      if (isMobile() || !text) return;
+      if (isMobile() || !text || trigger.dataset.tooltipDisabled === 'true') return;
       if (tooltipTimeout) clearTimeout(tooltipTimeout);
 
       currentTrigger = trigger;
       
       tooltipTimeout = setTimeout(() => {
-        if (currentTrigger !== trigger) return;
+        if (currentTrigger !== trigger || trigger.dataset.tooltipDisabled === 'true') return;
         
         tooltipEl.textContent = text;
         tooltipEl.style.visibility = 'visible';
@@ -648,6 +694,109 @@
 
     window.addEventListener("scroll", hideTooltip, { capture: true, passive: true });
     window.addEventListener("resize", hideTooltip, { passive: true });
+
+    const githubMenuContainer = document.getElementById('github-menu-container');
+    const githubMorph = document.getElementById('github-morph');
+    const githubMorphToggle = document.getElementById('github-morph-toggle');
+    const githubMorphLabel = document.getElementById('github-morph-label');
+    const githubMorphMenu = document.getElementById('github-morph-menu');
+    const githubIconLogo = document.getElementById('github-icon-logo');
+    const githubIconClose = document.getElementById('github-icon-close');
+    const githubRepoOptions = document.querySelectorAll('.github-repo-option');
+    let isGithubMenuOpen = false;
+
+    function setGithubMenuOpen(open) {
+      if (!githubMorph || !githubMorphToggle || !githubMorphMenu || !githubMorphLabel || !githubMenuContainer) return;
+      isGithubMenuOpen = open;
+
+      if (open) {
+        hideTooltip();
+        githubMenuContainer.dataset.tooltipDisabled = 'true';
+
+        githubMorph.style.width = '216px';
+        githubMorph.style.height = githubMorph.scrollHeight + 'px';
+        githubMorph.classList.remove('rounded-lg', 'shadow-sm');
+        githubMorph.classList.add('rounded-xl', 'shadow-[0_12px_32px_-8px_rgba(0,0,0,0.35)]', 'dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75)]', 'dark:ring-1', 'dark:ring-white/[0.08]');
+
+        githubMorphToggle.classList.remove('hover:bg-[#222222]', 'dark:hover:bg-[#2C2C30]');
+        githubMorphToggle.setAttribute('aria-expanded', 'true');
+        githubMorphToggle.setAttribute('aria-label', 'Close GitHub Repositories');
+        githubMorphMenu.setAttribute('aria-hidden', 'false');
+
+        if (githubIconLogo && githubIconClose) {
+          githubIconLogo.classList.replace('opacity-100', 'opacity-0');
+          githubIconClose.classList.replace('opacity-0', 'opacity-100');
+        }
+
+        githubMorphLabel.classList.remove('opacity-0', 'pointer-events-none');
+        githubMorphLabel.classList.add('opacity-100');
+
+        githubMorphMenu.classList.remove('opacity-0', 'pointer-events-none');
+        githubMorphMenu.classList.add('opacity-100', 'pointer-events-auto');
+
+        githubRepoOptions.forEach(opt => opt.setAttribute('tabindex', '0'));
+      } else {
+        delete githubMenuContainer.dataset.tooltipDisabled;
+
+        githubMorph.style.width = '';
+        githubMorph.style.height = '';
+        githubMorph.classList.remove('rounded-xl', 'shadow-[0_12px_32px_-8px_rgba(0,0,0,0.35)]', 'dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75)]', 'dark:ring-1', 'dark:ring-white/[0.08]');
+        githubMorph.classList.add('rounded-lg', 'shadow-sm');
+
+        githubMorphToggle.classList.add('hover:bg-[#222222]', 'dark:hover:bg-[#2C2C30]');
+        githubMorphToggle.setAttribute('aria-expanded', 'false');
+        githubMorphToggle.setAttribute('aria-label', 'GitHub Repositories');
+        githubMorphMenu.setAttribute('aria-hidden', 'true');
+
+        if (githubIconLogo && githubIconClose) {
+          githubIconLogo.classList.replace('opacity-0', 'opacity-100');
+          githubIconClose.classList.replace('opacity-100', 'opacity-0');
+        }
+
+        githubMorphLabel.classList.remove('opacity-100');
+        githubMorphLabel.classList.add('opacity-0', 'pointer-events-none');
+
+        githubMorphMenu.classList.remove('opacity-100', 'pointer-events-auto');
+        githubMorphMenu.classList.add('opacity-0', 'pointer-events-none');
+
+        githubRepoOptions.forEach(opt => opt.setAttribute('tabindex', '-1'));
+      }
+    }
+
+    function selectGithubRepo(url) {
+      setGithubMenuOpen(false);
+      openExternal(url);
+    }
+
+    function handleGithubRepoKey(event, url) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectGithubRepo(url);
+      }
+    }
+
+    if (githubMorphToggle) {
+      githubMorphToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setGithubMenuOpen(!isGithubMenuOpen);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (isGithubMenuOpen && githubMenuContainer && !githubMenuContainer.contains(e.target)) {
+        setGithubMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isGithubMenuOpen) {
+        const wasFocusedInside = githubMenuContainer && githubMenuContainer.contains(document.activeElement);
+        setGithubMenuOpen(false);
+        if (wasFocusedInside && githubMorphToggle) {
+          githubMorphToggle.focus();
+        }
+      }
+    });
 
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleContainer = document.getElementById('theme-toggle-container');
