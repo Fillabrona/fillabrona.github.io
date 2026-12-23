@@ -24,13 +24,87 @@
     (function() {
       const isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent);
       if (isBot) return;
-      
+
       const favicon = document.getElementById('dynamic-favicon');
-      if (favicon) {
-        favicon.href = "https://fillabrona.github.io/images/fillabronavector.svg";
-        favicon.type = "image/svg+xml";
-        favicon.sizes = "any";
-      }
+      if (!favicon) return;
+
+      const svgUrl = "https://fillabrona.github.io/images/fillabronavector.svg";
+      favicon.href = svgUrl;
+      favicon.type = "image/svg+xml";
+      favicon.sizes = "any";
+
+      const cropFavicon = () => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const scanSize = 512;
+            const outSize = 256;
+
+            const scan = document.createElement('canvas');
+            scan.width = scanSize;
+            scan.height = scanSize;
+            const sctx = scan.getContext('2d', { willReadFrequently: true });
+            if (!sctx) return;
+
+            const iw = img.naturalWidth || scanSize;
+            const ih = img.naturalHeight || scanSize;
+            const scale = Math.min(scanSize / iw, scanSize / ih);
+            const dw = Math.round(iw * scale);
+            const dh = Math.round(ih * scale);
+            const dx = Math.floor((scanSize - dw) / 2);
+            const dy = Math.floor((scanSize - dh) / 2);
+            sctx.drawImage(img, dx, dy, dw, dh);
+
+            const { data } = sctx.getImageData(0, 0, scanSize, scanSize);
+            let minX = scanSize, minY = scanSize, maxX = -1, maxY = -1;
+
+            for (let y = 0; y < scanSize; y++) {
+              const rowOffset = y * scanSize * 4;
+              for (let x = 0; x < scanSize; x++) {
+                if (data[rowOffset + x * 4 + 3] > 10) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
+              }
+            }
+
+            if (maxX < minX || maxY < minY) return;
+
+            const cropW = maxX - minX + 1;
+            const cropH = maxY - minY + 1;
+            const side = Math.max(cropW, cropH);
+            if (side >= scanSize - 2) return;
+
+            const out = document.createElement('canvas');
+            out.width = outSize;
+            out.height = outSize;
+            const octx = out.getContext('2d');
+            if (!octx) return;
+
+            octx.imageSmoothingEnabled = true;
+            octx.imageSmoothingQuality = 'high';
+
+            const destW = (cropW / side) * outSize;
+            const destH = (cropH / side) * outSize;
+            const destX = (outSize - destW) / 2;
+            const destY = (outSize - destH) / 2;
+            octx.drawImage(scan, minX, minY, cropW, cropH, destX, destY, destW, destH);
+
+            favicon.href = out.toDataURL('image/png');
+            favicon.type = "image/png";
+            favicon.sizes = `${outSize}x${outSize}`;
+          } catch (e) {
+            // Keep original SVG favicon if canvas reading is blocked
+          }
+        };
+        img.src = svgUrl;
+      };
+
+      cropFavicon();
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', cropFavicon);
     })();
 
     (function() {
