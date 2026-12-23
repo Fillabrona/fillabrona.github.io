@@ -87,8 +87,9 @@
             octx.imageSmoothingEnabled = true;
             octx.imageSmoothingQuality = 'high';
 
-            const destW = (cropW / side) * outSize;
-            const destH = (cropH / side) * outSize;
+            const fillRatio = 0.85;
+            const destW = (cropW / side) * outSize * fillRatio;
+            const destH = (cropH / side) * outSize * fillRatio;
             const destX = (outSize - destW) / 2;
             const destY = (outSize - destH) / 2;
             octx.drawImage(scan, minX, minY, cropW, cropH, destX, destY, destW, destH);
@@ -97,7 +98,6 @@
             favicon.type = "image/png";
             favicon.sizes = `${outSize}x${outSize}`;
           } catch (e) {
-            // Keep original SVG favicon if canvas reading is blocked
           }
         };
         img.src = svgUrl;
