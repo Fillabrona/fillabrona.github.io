@@ -76,7 +76,7 @@
             const cropW = maxX - minX + 1;
             const cropH = maxY - minY + 1;
             const side = Math.max(cropW, cropH);
-            if (side >= scanSize - 2) return;
+            if (side <= 0) return;
 
             const out = document.createElement('canvas');
             out.width = outSize;
@@ -93,6 +93,12 @@
             const destX = (outSize - destW) / 2;
             const destY = (outSize - destH) / 2;
             octx.drawImage(scan, minX, minY, cropW, cropH, destX, destY, destW, destH);
+
+            const isDeviceDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            octx.globalCompositeOperation = 'source-in';
+            octx.fillStyle = isDeviceDark ? '#FFFFFF' : '#000000';
+            octx.fillRect(0, 0, outSize, outSize);
+            octx.globalCompositeOperation = 'source-over';
 
             favicon.href = out.toDataURL('image/png');
             favicon.type = "image/png";
